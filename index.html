@@ -108,7 +108,7 @@
   if ('serviceWorker' in navigator && /^https?:/.test(location.protocol)) navigator.serviceWorker.register('sw.js').catch(() => {});
   if (!window.crypto || !crypto.subtle) { ask('Trình duyệt này chưa hỗ trợ mở khóa. Hãy dùng Safari hoặc Chrome bản mới.'); return; }
   (async () => {
-    const saved = (await recall() || (() => { try { return localStorage.getItem('ma-thiet-bi-hsk') || localStorage.getItem('ma-thiet-bi-ta'); } catch (e) { return null; } })())  /* máy đã mở app tiếng Trung hoặc Bé tiếng Anh thì vào thẳng */;
+    const saved = (await recall() || (() => { try { return localStorage.getItem('ma-thiet-bi-hsk'); } catch (e) { return null; } })())  /* máy đã mở app tiếng Trung hoặc Bé tiếng Anh thì vào thẳng */;
     if (!saved) { ask(); return; }
     let r = null;
     for (let t = 0; t < 3; t++) { try { r = await open(saved); break; } catch (e) { pack = null; if (t === 2) { ask('Chưa tải được dữ liệu, máy vẫn nhớ mã. Kiểm tra mạng rồi mở lại app (không cần nhập mã).'); return; } await new Promise(z => setTimeout(z, 1500)); } }
