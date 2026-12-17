@@ -1,6 +1,6 @@
 // Bộ nhớ đệm để ứng dụng chạy offline. Đổi phiên bản khi cập nhật dữ liệu.
-const CACHE = 'ta8-69b42f8e';
-const FILES = ["./", "index.html", "manifest.json", "icon-192.png", "icon-512.png", "app/style.css", "noidung.dat"];
+const CACHE = 'ta8-9356d329';
+const FILES = ["./", "index.html", "manifest.json", "icon-192.png", "icon-512.png", "app/style.css", "noidung.z.dat", "fonts/be-vietnam-pro-latin-400-normal.woff2", "fonts/be-vietnam-pro-latin-600-normal.woff2", "fonts/be-vietnam-pro-latin-800-normal.woff2", "fonts/be-vietnam-pro-latin-ext-400-normal.woff2", "fonts/be-vietnam-pro-latin-ext-600-normal.woff2", "fonts/be-vietnam-pro-latin-ext-800-normal.woff2", "fonts/be-vietnam-pro-vietnamese-400-normal.woff2", "fonts/be-vietnam-pro-vietnamese-600-normal.woff2", "fonts/be-vietnam-pro-vietnamese-800-normal.woff2"];
 self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)).then(() => self.skipWaiting())); });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim())); });
 self.addEventListener('fetch', e => {
