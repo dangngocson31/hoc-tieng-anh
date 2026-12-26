@@ -14,7 +14,7 @@
    COLOUR white paper, ink #1d1b1a, seal red #d62839 leads, jade #11957f for correct, sun #f4a300 for XP
    TYPE Be Vietnam Pro for Vietnamese UI + system CJK faces for hanzi
    LAYOUT top bar with streak/XP; home = level tabs + lesson grid; study = card centred, controls under; one column on phones */
-:root{color-scheme:light dark;--bg:light-dark(#fff,#16110f);--paper:light-dark(#fffaf6,#211a17);--ink:light-dark(#1d1b1a,#f3ece6);--mute:light-dark(#6d6460,#b3a8a1);--line:light-dark(#ecd9d0,#3c302b);--red:#d62839;--redsoft:light-dark(#fde8ea,#3d1a1f);--jade:#11957f;--jadesoft:light-dark(#e2f5f1,#123a33);--sun:#f4a300;--sunsoft:light-dark(#fff3d6,#3a2c0c)}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#16110f);--paper:light-dark(#fffaf6,#211a17);--ink:light-dark(#1d1b1a,#f3ece6);--mute:light-dark(#6d6460,#b3a8a1);--line:light-dark(#ecd9d0,#3c302b);--red:#d62839;--redsoft:light-dark(#fde8ea,#3d1a1f);--jade:#0d7f6c;--suntx:light-dark(#8a5a00,#f4b740);--jadesoft:light-dark(#e2f5f1,#123a33);--sun:#f4a300;--sunsoft:light-dark(#fff3d6,#3a2c0c)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
@@ -87,6 +87,16 @@ h2{font-size:22px;margin:28px 0 12px;letter-spacing:-.01em}
 .tool{border:2px solid var(--line);background:var(--paper);border-radius:14px;padding:14px;text-align:left;display:flex;gap:12px;align-items:center;min-height:76px}
 .tool .ic{width:46px;height:46px;border-radius:12px;display:grid;place-items:center;flex:none;font-size:22px;font-weight:800}
 .tool span{color:var(--mute);font-size:14px;display:block}
+/* UI/UX Pro Max: biểu tượng SVG, phản hồi chạm 120–200ms, viền tiêu điểm rõ, con trỏ tay */
+.svgi{width:1.15em;height:1.15em;vertical-align:-.2em;flex:none}
+.tool .ic .svgi{width:24px;height:24px}
+#fab .svgi{width:24px;height:24px}
+button,[role=button],summary,select,label[for],.les,.tab,.opt{cursor:pointer}
+button,.tab,.tool,.les,.opt,.btn{transition:background-color .15s ease-out,border-color .15s ease-out,box-shadow .2s ease-out,filter .12s ease-out}
+button:active:not(:disabled),.tool:active,.les:active,.opt:active{filter:brightness(.93)}
+@media (hover:hover){.tool:hover,.les:hover{border-color:color-mix(in srgb,var(--red) 35%,var(--line));box-shadow:0 4px 14px rgba(0,0,0,.06)}}
+:focus-visible{outline:3px solid color-mix(in srgb,var(--red) 70%,#000);outline-offset:2px;border-radius:10px}
+button:disabled{cursor:not-allowed}
 #fab{position:fixed;right:max(14px,env(safe-area-inset-right));bottom:calc(96px + env(safe-area-inset-bottom));z-index:20;display:flex;flex-direction:column;gap:10px;opacity:0;pointer-events:none;transform:translateY(10px);transition:.2s}
 #fab.show{opacity:1;pointer-events:auto;transform:none}
 #fab button{width:52px;height:52px;border-radius:50%;border:2px solid var(--line);background:var(--paper);color:var(--ink);font-size:26px;line-height:1;box-shadow:0 4px 14px rgba(0,0,0,.18);cursor:pointer}
